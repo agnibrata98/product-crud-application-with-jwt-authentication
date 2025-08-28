@@ -94,7 +94,7 @@ class ApiController {
           name: existingUser.name,
           email: existingUser.email,
         },
-        process.env.JWT_SECRET,
+        process.env.JWT_SECRET || 'your_jwt_secret_key',
         {expiresIn: '1h'}
       );
 

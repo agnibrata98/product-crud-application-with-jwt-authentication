@@ -12,7 +12,7 @@ const AuthCheck = async (req, res, next) => {
     }
 
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret_key');
         req.user = decoded;
         // console.log(decoded);
         next();
